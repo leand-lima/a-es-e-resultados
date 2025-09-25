@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Resultados - Leandro Lima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!--
+    Narrative Plan:
+    1. Hero Section: Introduce Leandro Lima and his dual focus with a strong headline.
+    2. Key Metrics Section: Showcase the most powerful aggregate numbers to create immediate impact (Revenue, Reach, Assets).
+    3. Case Studies Section: A deep dive into each of the three main projects, laid out in a responsive grid. Each case study highlights the challenge, actions, and results with text and a dedicated visualization.
+    4. Call to Action Footer: A clear and simple footer to encourage contact.
+
+    Visualization Choices (NO SVG, NO Mermaid JS Confirmed):
+    - EcoRodovias Revenue vs. Avg. Ticket: Goal: Compare. Visualization: Bar Chart (Chart.js). Justification: Clearly compares a total amount against its components/average, showing scale and value. Implemented with Canvas.
+    - AstraZeneca Process: Goal: Organize. Visualization: Flow Chart (HTML/CSS). Justification: Shows a linear strategic process with parallel branches effectively using only styled divs, borders, and text. Implemented with Tailwind CSS.
+    - Volkswagen Metrics: Goal: Relationships. Visualization: Bar Chart (Chart.js). Justification: Shows the relationship between cost per asset and cost per person, highlighting efficiency and scale. Implemented with Canvas.
+    - All other key metrics are presented as "Single Big Number" for maximum impact.
+
+    Color Palette: Brilliant Blues (#00449E, #005CB9, #4285F4, #AECBFA)
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F4F8;
+        }
+        .kpi-card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .kpi-number {
+            color: #00449E;
+            font-weight: 900;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            position: relative;
+            min-height: 80px;
+        }
+        .flow-step:not(:last-child)::after {
+            content: '↓';
+            font-size: 2rem;
+            color: #AECBFA;
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .btn-linkedin {
+            background-color: #005CB9;
+            transition: background-color 0.3s ease;
+        }
+        .btn-linkedin:hover {
+            background-color: #00449E;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#00449E]">Leandro Lima</h1>
+            <p class="mt-2 text-lg md:text-xl text-gray-600">Portfólio de Ações e Resultados</p>
+            <p class="mt-4 text-xl md:text-2xl font-semibold text-[#005CB9]">Aquisição Consultiva & Estratégia de Marca</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        
+        <section id="overview" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#00449E]">Impacto em Números</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="kpi-card text-center">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">Faturamento Gerado</h3>
+                    <p class="text-5xl kpi-number">+R$ 5 Milhões</p>
+                    <p class="text-gray-500 mt-2">nos últimos 4 anos</p>
+                </div>
+                <div class="kpi-card text-center">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">Pessoas Impactadas</h3>
+                    <p class="text-5xl kpi-number">~40.000</p>
+                    <p class="text-gray-500 mt-2">em uma única campanha</p>
+                </div>
+                <div class="kpi-card text-center">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">Projetos de Alto Valor</h3>
+                    <p class="text-5xl kpi-number">15+</p>
+                    <p class="text-gray-500 mt-2">simuladores vendidos</p>
+                </div>
+                <div class="kpi-card text-center">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">Assets Criados</h3>
+                    <p class="text-5xl kpi-number">600+</p>
+                    <p class="text-gray-500 mt-2">em campanhas selecionadas</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="case-studies">
+            <h2 class="text-3xl font-bold text-center mb-12 text-[#00449E]">Cases</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <div class="kpi-card col-span-1 lg:col-span-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold text-[#005CB9] mb-4">1. EcoRodovias: Inovação e Receita</h3>
+                            <p class="mb-2"><strong class="text-gray-700">Desafio:</strong> Criar uma solução inovadora para prevenção de acidentes, fortalecendo a parceria com o cliente.</p>
+                            <p class="mb-2"><strong class="text-gray-700">Ações:</strong> Sugeri e conduzi a integração de um simulador de impacto físico com uma experiência imersiva em Realidade Virtual (VR), gerenciando o relacionamento consultivo durante todo o ciclo.</p>
+                            <p><strong class="text-gray-700">Resultados:</strong> O projeto tornou-se um case de sucesso, com mais de 15 unidades vendidas e um faturamento superior a R$ 5 milhões.</p>
+                        </div>
+                        <div>
+                            <p class="text-center font-semibold text-gray-600 mb-2">Faturamento Total vs. Ticket Médio</p>
+                            <div class="chart-container">
+                                <canvas id="ecoRodoviasChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <h3 class="text-2xl font-bold text-[#005CB9] mb-4">2. AstraZeneca: Estratégia e Influência</h3>
+                    <p class="mb-2"><strong class="text-gray-700">Desafio:</strong> Posicionar a marca como referência científica para cardiologistas, respeitando rígidos protocolos de compliance.</p>
+                    <p class="mb-4"><strong class="text-gray-700">Ações:</strong> Como estrategista, idealizei um projeto de co-criação com 8 dos maiores cardiologistas do Brasil para desenvolver um livro e um documentário, lançados em um evento de alto impacto.</p>
+                    <div class="mt-6">
+                        <p class="text-center font-semibold text-gray-600 mb-4">Fluxo Estratégico do Projeto</p>
+                        <div class="flex flex-col items-center space-y-4">
+                            <div class="flow-step">
+                                <div class="bg-[#AECBFA] text-[#00449E] font-bold p-4 rounded-lg shadow-md text-center">1. Co-criação com<br>8 Especialistas</div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="bg-[#4285F4] text-white p-4 rounded-lg shadow-md text-center">2. Produção de Livro<br>& Documentário</div>
+                            </div>
+                            <div class="flow-step w-full">
+                                <div class="flex justify-center space-x-4 w-full">
+                                    <div class="bg-gray-200 text-gray-800 p-4 rounded-lg shadow-md text-center w-1/2">Campanha de E-mail Marketing</div>
+                                    <div class="bg-gray-200 text-gray-800 p-4 rounded-lg shadow-md text-center w-1/2">Campanha com<br>Força de Vendas</div>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="bg-[#005CB9] text-white p-4 rounded-lg shadow-md text-center">3. Evento de Lançamento<br>de Alto Impacto</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <h3 class="text-2xl font-bold text-[#005CB9] mb-4">3. Volkswagen: Escala e Engajamento</h3>
+                    <p class="mb-2"><strong class="text-gray-700">Desafio:</strong> Criar uma campanha para zerar acidentes, alcançando 12 mil colaboradores diretos e superando desafios de comunicação interna.</p>
+                    <p class="mb-4"><strong class="text-gray-700">Ações:</strong> Criei e venci a concorrência com uma campanha omnichannel de 10 meses, que contou com a criação de **mais de 413 assets**, incluindo narrativas transmídia e um programa inovador com filhos de colaboradores como "embaixadores da segurança".</p>
+                    <p class="text-center font-semibold text-gray-600 mb-2">Métricas de Custo x Eficiência</p>
+                     <div class="chart-container">
+                        <canvas id="volksChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <h2 class="text-2xl font-bold text-[#00449E]">Vamos Conversar?</h2>
+            <p class="mt-2 text-gray-600">Estou sempre em busca de novos desafios para transformar ideias em resultados.</p>
+            <a href="https://www.linkedin.com/in/leand-lima/" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block btn-linkedin text-white font-bold py-3 px-8 rounded-lg shadow-lg">
+                Conectar no LinkedIn
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const tooltipTitleCallback = function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const chartColors = {
+            blue1: '#00449E',
+            blue2: '#005CB9',
+            blue3: '#4285F4',
+            blue4: '#AECBFA',
+        };
+
+        const defaultChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#374151',
+                        font: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#FFFFFF',
+                    titleColor: '#374151',
+                    bodyColor: '#374151',
+                    borderColor: '#E5E7EB',
+                    borderWidth: 1,
+                    padding: 10,
+                    titleFont: {
+                        weight: 'bold'
+                    },
+                    bodyFont: {
+                        family: "'Inter', sans-serif"
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#6B7280',
+                         callback: function(value) {
+                             if (value >= 1000000) return 'R$' + (value / 1000000) + 'M';
+                             if (value >= 1000) return 'R$' + (value / 1000) + 'k';
+                             return 'R$' + value.toFixed(2);
+                         }
+                    },
+                    grid: {
+                        color: '#E5E7EB'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#6B7280'
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+        
+        const wrapLabel = (str) => {
+            if (str.length <= 16) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const ctxEco = document.getElementById('ecoRodoviasChart').getContext('2d');
+        new Chart(ctxEco, {
+            type: 'bar',
+            data: {
+                labels: ['Faturamento Total (4 Anos)', 'Ticket Médio por Projeto'],
+                datasets: [{
+                    label: 'Valor em R$',
+                    data: [5000000, 350000],
+                    backgroundColor: [chartColors.blue1, chartColors.blue3],
+                    borderColor: [chartColors.blue1, chartColors.blue3],
+                    borderWidth: 1
+                }]
+            },
+            options: defaultChartOptions
+        });
+
+        const ctxVolks = document.getElementById('volksChart').getContext('2d');
+        new Chart(ctxVolks, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabel('Custo por Colaborador Direto'), wrapLabel('Custo por Asset Criado')],
+                datasets: [{
+                    label: 'Custo',
+                    data: [166.67, 4842.61],
+                    backgroundColor: [chartColors.blue2, chartColors.blue3],
+                    borderColor: [chartColors.blue2, chartColors.blue3],
+                    borderWidth: 1
+                }]
+            },
+            options: defaultChartOptions
+        });
+    </script>
+</body>
+</html>
